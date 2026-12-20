@@ -1,0 +1,19 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Troque COLE_SEU_UID_AQUI pelo UID da sua conta (veja o LEIA-ME, passo 4)
+    function ehDono() {
+      return request.auth != null && request.auth.uid == 'COLE_SEU_UID_AQUI';
+    }
+
+    match /recados/{arquivo} {
+      // Convidados só enviam: vídeo, áudio ou foto de até 150 MB
+      allow create: if request.resource.size < 150 * 1024 * 1024
+        && request.resource.contentType.matches('(video|audio|image)/.*');
+
+      // Só você assiste, baixa e apaga
+      allow read, delete: if ehDono();
+    }
+  }
+}

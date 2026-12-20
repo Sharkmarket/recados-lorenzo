@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plaquinha com QR code</title>
+<meta name="claude:search" content="Plaquinha para imprimir e colocar nas mesas do chá de bebê, com QR code que leva à página de recados. Mostra o título, o código e uma instrução curta; tem um campo para trocar o endereço e um botão de imprimir.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.ctrl{max-width:520px;margin:24px auto;padding:0 16px}
+.placa{width:min(92vw,420px);margin:0 auto 40px;background:#fff;color:#22302a;border-radius:24px;padding:34px 28px;text-align:center;border:2px dashed #c9d6c6}
+.placa h1{font-size:30px;margin:6px 0 8px}
+.placa p{margin:0;color:#4b5b53}
+.passos{text-align:left;margin:0 auto;padding-left:1.4em;max-width:300px;font-size:15px;line-height:1.45;color:#22302a}.passos li{margin-bottom:6px}
+#qr{display:grid;place-items:center;margin:22px auto;padding:14px;background:#fff;width:max-content;border-radius:16px;border:3px solid #f2b93b}
+#qr img,#qr canvas{width:230px;height:230px}
+@media print{.ctrl{display:none}body{background:#fff}.placa{margin-top:20px;border-color:#bbb}}
+</style>
+</head>
+<body>
+<div class="ctrl">
+  <label class="campo" for="url">Endereço do site
+    <input type="text" id="url" inputmode="url">
+  </label>
+  <button type="button" class="btn" id="imprimir">Imprimir</button>
+</div>
+<div class="placa">
+  <svg viewBox="-30 -24 60 46" width="54" aria-hidden="true"><path d="M0 18C-24 2-24-16-12-18-6-19-2-15 0-11 2-15 6-19 12-18 24-16 24 2 0 18z" fill="#e89a8c"/></svg>
+  <h1>Deixe uma mensagem para o nosso <span data-pequeno>pequeno(a)</span></h1>
+  <p>Escrita, em vídeo, em áudio ou com foto.</p>
+  <div id="qr"></div>
+  <ol class="passos">
+    <li>Abra a <b>câmera do celular</b> e aponte para o código</li>
+    <li>Toque no <b>link</b> que aparecer na tela</li>
+    <li>Escreva seu nome e escolha como quer deixar o recado</li>
+    <li>Toque em <b>Enviar recado</b></li>
+  </ol>
+  <p style="font-size:14px;margin-top:14px">Leva menos de 2 minutos</p>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script type="module">
+import { CONFIG } from './config.js';
+document.querySelectorAll('[data-pequeno]').forEach(e => (e.textContent = CONFIG.pequeno || 'pequeno(a)'));
+const campo = document.getElementById('url');
+campo.value = location.href.replace(/placa\.html.*$/, '');
+function gerar() {
+  const box = document.getElementById('qr');
+  box.innerHTML = '';
+  new QRCode(box, { text: campo.value.trim(), width: 460, height: 460, colorDark: '#22302a', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
+}
+campo.addEventListener('input', gerar);
+document.getElementById('imprimir').addEventListener('click', () => { try { window.print(); } catch {} });
+gerar();
+</script>
+</body>
+</html>

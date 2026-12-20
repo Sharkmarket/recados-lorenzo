@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Recados do bebê</title>
+<meta name="claude:search" content="Área privada dos pais para ler, assistir e ouvir os recados deixados pelos convidados do chá de bebê. Tem login, filtros por tipo (escritos, vídeos, áudios, fotos), cartões com cada recado e opção de baixar ou excluir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+main{max-width:1100px}
+.topo{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;padding:28px 0 18px}
+.topo h1{font-size:clamp(30px,6vw,44px)}
+.topo p{margin:6px 0 0;color:var(--mut)}
+.login{max-width:420px;margin:40px auto}
+.contas{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:16px}
+.conta{background:var(--card);border-radius:14px;padding:14px 16px}
+.conta b{display:block;font:600 34px/1 Fredoka,sans-serif;color:var(--pri)}
+.conta span{color:var(--mut);font-size:15px}
+.filtros{margin-bottom:18px}
+.grade{columns:300px;column-gap:16px}
+.recado{break-inside:avoid;background:var(--card);border-radius:var(--raio);padding:18px;margin-bottom:16px}
+.recado header{display:flex;justify-content:space-between;gap:8px;align-items:start;margin-bottom:10px}
+.recado h3{font-size:20px}
+.recado .quem{color:var(--mut);font-size:15px}
+.etq{flex:none;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--sol) 35%,transparent)}
+.recado p{white-space:pre-wrap;margin:0 0 10px}
+.recado video,.recado img{width:100%;border-radius:12px;background:#0f1713;margin-bottom:10px;display:block}
+.recado audio{margin-bottom:10px}
+.rodape{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--mut)}
+.rodape .acts{display:flex;gap:6px}
+.mini{border:1.5px solid var(--linha);background:transparent;border-radius:999px;padding:6px 12px;min-height:36px;font-size:14px;cursor:pointer;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}
+.mini.perigo{border-color:var(--erro);color:var(--erro)}
+.vazio{text-align:center;color:var(--mut);padding:40px 0}
+.exemplo{font-size:13px;color:var(--mut);margin:-8px 0 14px}
+</style>
+</head>
+<body>
+<main>
+  <section class="passo login" id="telaLogin" hidden>
+    <h2 style="margin-bottom:6px">Recados do bebê</h2>
+    <p style="color:var(--mut);margin:0 0 18px">Área só dos papais.</p>
+    <form id="formLogin" novalidate>
+      <label class="campo" for="email">E-mail
+        <input type="text" id="email" inputmode="email" autocomplete="username">
+      </label>
+      <label class="campo" for="senha">Senha
+        <input type="password" id="senha" autocomplete="current-password" style="display:block;width:100%;margin-top:6px;padding:13px 14px;font-size:16px;border:1.5px solid var(--linha);border-radius:12px;background:transparent">
+      </label>
+      <p class="erro" id="erroLogin" hidden></p>
+      <button class="btn grande" type="submit" id="btnEntrar">Entrar</button>
+    </form>
+  </section>
+
+  <section id="telaRecados" hidden>
+    <div class="topo">
+      <div>
+        <h1>Recados para <span data-bebe>o Lorenzo</span></h1>
+        <p id="resumo">Carregando…</p>
+      </div>
+      <div class="acoes" style="flex:none">
+        <button type="button" class="mini" id="exportar">Baixar textos (.txt)</button>
+        <button type="button" class="mini" id="sair">Sair</button>
+      </div>
+    </div>
+    <p class="exemplo" id="avisoDemo" hidden>Modo demonstração: estes recados são exemplos.</p>
+    <div class="contas" id="contas"></div>
+    <div class="chips filtros" id="filtros"></div>
+    <p class="erro" id="erroLista" hidden></p>
+    <div class="grade" id="grade"></div>
+  </section>
+</main>
+<script type="module" src="admin.js"></script>
+</body>
+</html>

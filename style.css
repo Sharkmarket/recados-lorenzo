@@ -1,0 +1,100 @@
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#e4ece1,#151c18);
+  --card:light-dark(#ffffff,#1f2923);
+  --ink:light-dark(#22302a,#e8efe6);
+  --mut:light-dark(#5a6b62,#a6b5ac);
+  --pri:light-dark(#3f6e55,#8cc3a4);
+  --pri-ink:light-dark(#ffffff,#10251a);
+  --sol:#f2b93b;
+  --linha:light-dark(#d3ddd0,#33413a);
+  --erro:light-dark(#b3261e,#ffb4ab);
+  --raio:18px;
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* topo */
+.hero{text-align:center;padding:12px 20px 28px;max-width:640px;margin:0 auto}
+.hero svg{width:min(78vw,340px);height:auto;display:block;margin:0 auto 6px}
+.hero h1{font-size:clamp(32px,8vw,46px)}
+.hero p{color:var(--mut);margin:12px auto 0;max-width:30em}
+.balanca{transform-origin:170px 0;animation:balanca 6s ease-in-out infinite}
+@keyframes balanca{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+
+/* blocos */
+main{max-width:640px;margin:0 auto;padding:0 16px 48px}
+.passo{background:var(--card);border-radius:var(--raio);padding:22px 18px;margin-bottom:16px;box-shadow:0 1px 0 var(--linha)}
+.passo h2{font-size:23px;display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--sol);color:#3a2a00;display:grid;place-items:center;font-size:17px}
+label.campo{display:block;font-weight:700;margin-bottom:14px}
+input[type=text],textarea{display:block;width:100%;margin-top:6px;padding:13px 14px;font-size:16px;border:1.5px solid var(--linha);border-radius:12px;background:transparent}
+textarea{min-height:150px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible,label.btn:focus-within{outline:3px solid var(--sol);outline-offset:2px}
+.rot{font-weight:700;margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--linha);background:transparent;border-radius:999px;padding:9px 15px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:var(--pri-ink);font-weight:700}
+#outro{margin-top:10px}
+
+/* tipos de recado */
+.tipos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tipo{border:2px solid var(--linha);background:transparent;border-radius:16px;padding:16px 10px;cursor:pointer;display:grid;justify-items:center;gap:6px;text-align:center}
+.tipo svg{width:34px;height:34px;color:var(--pri)}
+.tipo b{font-size:17px}.tipo small{color:var(--mut);font-size:14px;line-height:1.3}
+.tipo[aria-pressed=true]{border-color:var(--pri);background:color-mix(in srgb,var(--pri) 12%,transparent)}
+
+/* ideias */
+.ideias{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.ideias button{border:0;background:color-mix(in srgb,var(--sol) 30%,transparent);border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer;min-height:40px}
+
+/* gravador */
+.tela{position:relative;aspect-ratio:3/4;max-height:62vh;width:100%;background:#0f1713;border-radius:16px;overflow:hidden;display:grid;place-items:center;margin-bottom:12px}
+.tela.audio{aspect-ratio:auto;height:200px;background:color-mix(in srgb,var(--pri) 14%,var(--card))}
+.tela video{width:100%;height:100%;object-fit:cover;background:#0f1713}
+.tela video.espelho{transform:scaleX(-1)}
+.tela-msg{position:absolute;inset:16px 16px auto;color:#fff;background:rgb(0 0 0/.55);padding:10px 14px;border-radius:12px;font-size:15px;text-align:center}
+.tela.audio .tela-msg{position:static;background:none;color:var(--mut)}
+.tempo{position:absolute;top:12px;left:12px;background:#d93025;color:#fff;font-weight:700;padding:4px 12px;border-radius:999px;font-variant-numeric:tabular-nums}
+.tela.audio .tempo{position:static;margin-top:8px}
+.bola{width:84px;height:84px;border-radius:50%;background:var(--pri);display:grid;place-items:center;color:var(--pri-ink)}
+.bola svg{width:38px;height:38px}
+.gravando .bola{animation:pulsa 1.2s ease-in-out infinite;background:#d93025;color:#fff}
+@keyframes pulsa{50%{transform:scale(1.12)}}
+.barra{height:6px;border-radius:3px;background:var(--linha);overflow:hidden;margin-bottom:12px}
+.barra i{display:block;height:100%;width:0;background:#d93025;transition:width .2s linear}
+.acoes{display:flex;flex-wrap:wrap;gap:10px}
+audio{width:100%;margin-bottom:12px}
+.alt{font-size:15px;color:var(--mut);margin:14px 0 0}
+.alt label{color:var(--pri);font-weight:700;text-decoration:underline;cursor:pointer}
+.alt input,.btn input{position:absolute;width:1px;height:1px;opacity:0}
+
+/* foto */
+.foto-prev{width:100%;max-height:60vh;object-fit:contain;border-radius:14px;background:var(--bg);margin-bottom:12px}
+
+/* botões */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 20px;border-radius:999px;border:0;background:var(--pri);color:var(--pri-ink);font-weight:700;cursor:pointer;flex:1 1 auto}
+.btn.sec{background:transparent;color:var(--pri);border:2px solid var(--pri)}
+.btn.rec{background:#d93025;color:#fff}
+.btn.grande{width:100%;font-size:19px;min-height:58px}
+.btn:disabled{opacity:.55;cursor:wait}
+.dica{font-size:14px;color:var(--mut);margin:10px 0 0}
+
+/* envio */
+.progresso{height:30px;border-radius:999px;background:var(--card);position:relative;overflow:hidden;margin-bottom:10px}
+.progresso i{position:absolute;inset:0 auto 0 0;width:0;background:var(--sol);transition:width .2s}
+.progresso span{position:relative;display:block;text-align:center;line-height:30px;font-weight:700;font-size:15px;color:#22302a}
+.erro{color:var(--erro);font-weight:700;margin:0 0 10px}
+
+/* obrigado */
+.obrigado{background:var(--card);border-radius:var(--raio);padding:36px 22px;text-align:center}
+.obrigado svg{width:110px;height:auto}
+.obrigado h2{font-size:clamp(30px,7vw,40px);margin:12px 0 10px}
+.obrigado p{color:var(--mut);margin:0 auto 14px;max-width:26em}.obrigado p:last-of-type{margin-bottom:24px}
+
+.demo{max-width:640px;margin:0 auto 24px;padding:10px 16px;font-size:13px;color:var(--mut);text-align:center}

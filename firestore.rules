@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Troque COLE_SEU_UID_AQUI pelo UID da sua conta (veja o LEIA-ME, passo 4)
+    function ehDono() {
+      return request.auth != null && request.auth.uid == 'COLE_SEU_UID_AQUI';
+    }
+
+    match /recados/{id} {
+      // Convidados só podem CRIAR recados (não leem, não editam, não apagam)
+      allow create: if
+        request.resource.data.keys().hasOnly(['nome','parentesco','tipo','texto','midia','tipoMidia','criadoEm'])
+        && request.resource.data.nome is string
+        && request.resource.data.nome.size() > 0 && request.resource.data.nome.size() <= 60
+        && request.resource.data.parentesco is string && request.resource.data.parentesco.size() <= 60
+        && request.resource.data.tipo in ['texto','video','audio','foto']
+        && request.resource.data.texto is string && request.resource.data.texto.size() <= 2000
+        && request.resource.data.criadoEm == request.time;
+
+      // Só você lê e apaga
+      allow read, delete: if ehDono();
+    }
+  }
+}
